@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "python-si5351"
+version = "0.2.0"
+description = "Modern Python library and CLI for programming Si5351A/B/C clock generators on Linux SBCs"
+readme = "README.md"
+license = "CC0-1.0"
+requires-python = ">=3.10"
+authors = [
+    { name = "Jan Spacil", email = "zeren.yuufana@gmail.com" },
+]
+keywords = ["si5351", "si5351a", "clock-generator", "pll", "i2c", "sbc", "raspberry-pi"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: System :: Hardware :: Hardware Drivers",
+    "Typing :: Typed",
+]
+dependencies = [
+    "smbus2>=0.4.3; sys_platform == 'linux'",
+]
+
+[project.scripts]
+si5351 = "si5351.cli:main"
+
+[project.urls]
+Repository = "https://github.com/Zeren/Python-Si5351"
+
+[project.optional-dependencies]
+i2c = ["smbus2>=0.4.3"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.9",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/si5351"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]

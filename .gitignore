@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+*.whl
+
+# Virtual environments / uv
+.venv/
+venv/
+env/
+
+# Testing & linting
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local logs & IDE
+debug.log
+*.log
+.idea/
+.vscode/
+.DS_Store
+
+# Optional: uncomment if you do not want to commit vendor PDFs
+# Datasheet/
